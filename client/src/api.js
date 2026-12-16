@@ -74,6 +74,18 @@ export const api = {
     return response.data
   },
 
+  async getRestockingOrders() {
+    const response = await axios.get(`${API_BASE_URL}/restocking-orders`)
+    return response.data
+  },
+
+  // orderData: { budget: number (USD), items: [{ sku, quantity }] }.
+  // The server sets prices and lead times from its forecast data.
+  async createRestockingOrder(orderData) {
+    const response = await axios.post(`${API_BASE_URL}/restocking-orders`, orderData)
+    return response.data
+  },
+
   async getTasks() {
     const response = await axios.get(`${API_BASE_URL}/tasks`)
     return response.data
