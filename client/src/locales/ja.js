@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -112,6 +113,9 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submittedOrders: '発注済みの補充注文',
+    leadTime: 'リードタイム',
+    daysCount: '{count}日',
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -188,6 +192,38 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '需要予測と予算に基づいて補充発注を計画します',
+    budgetLabel: '補充予算',
+    budgetHint: 'スライダーを動かすか金額を入力してください。需要の伸びが大きい品目から優先的に推奨されます。',
+    recommendedItems: '推奨品目',
+    table: {
+      include: '選択',
+      sku: 'SKU',
+      itemName: '品名',
+      trend: 'トレンド',
+      forecast: '予測数量',
+      quantity: '発注数量',
+      unitCost: '単価',
+      leadTime: 'リードタイム',
+      lineTotal: '小計'
+    },
+    selectedTotal: '選択合計',
+    budgetRemaining: '残り予算',
+    itemsSelected: '選択品目数',
+    longestLeadTime: '最長リードタイム',
+    placeOrder: '発注する',
+    placing: '発注中...',
+    overBudget: '選択した品目が予算を{amount}超過しています。数量を減らすか予算を増やしてください。',
+    orderPlaced: '注文 {orderNumber} を発注しました。合計 {total}、納品予定日 {date}。',
+    viewOrders: '注文一覧を見る',
+    noItems: '現在のフィルターに該当する品目がありません。',
+    loadError: '補充発注データの読み込みに失敗しました',
+    submitError: '補充注文の発注に失敗しました'
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -204,6 +240,7 @@ export default {
     shipped: '出荷済み',
     processing: '処理中',
     backordered: 'バックオーダー',
+    submitted: '発注済み',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
     adequate: '適量'

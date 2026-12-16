@@ -11,7 +11,16 @@ from fastapi.testclient import TestClient
 server_path = Path(__file__).parent.parent.parent / "server"
 sys.path.insert(0, str(server_path))
 
+import main
 from main import app
+
+
+@pytest.fixture(autouse=True)
+def clear_restocking_orders():
+    """Reset in-memory restocking orders so each test starts with none."""
+    main.restocking_orders.clear()
+    yield
+    main.restocking_orders.clear()
 
 
 @pytest.fixture
